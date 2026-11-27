@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wahab Qadeer | BS AI Software Engineer @ BIIT</title>
 
-    <!-- Premium Google Fonts: Plus Jakarta Sans & Space Grotesk & Fira Code -->
+    <!-- Google Fonts: Fraunces (Editorial Serif) + Plus Jakarta Sans + Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -24,28 +24,36 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        heading: ['"Space Grotesk"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
                         body: ['"Plus Jakarta Sans"', 'sans-serif'],
                         code: ['"Fira Code"', 'monospace'],
                     },
                     colors: {
-                        palette: {
-                            ivory: '#FAF7EE',
-                            cream: '#F3EDE0',
-                            sand: '#E7DEC8',
-                            border: '#D8CEB9',
-                            muted: '#68776E',
-                            forest: '#112D25',
-                            emerald: '#154838',
-                            brightEmerald: '#10B981',
-                            amber: '#D97706',
-                            card: '#FFFFFF'
+                        butter: {
+                            50: '#FDFBF5',
+                            100: '#FAF5E8',
+                            200: '#F4EBDA',
+                            300: '#EBDDC5',
+                            border: '#E2D2B5'
+                        },
+                        forest: {
+                            900: '#0E241E',
+                            800: '#13382E',
+                            700: '#184639',
+                            600: '#1E5646',
+                            border: '#286251'
+                        },
+                        pink: {
+                            hot: '#FF3EA5',
+                            hover: '#E62E90',
+                            soft: 'rgba(255, 62, 165, 0.12)',
                         }
                     },
                     boxShadow: {
-                        'architect': '0 20px 45px -15px rgba(17, 45, 37, 0.08), 0 0 0 1px rgba(216, 206, 185, 0.65)',
-                        'architect-hover': '0 25px 50px -12px rgba(17, 45, 37, 0.16), 0 0 0 1px rgba(21, 72, 56, 0.35)',
-                        'emerald-glow': '0 12px 30px -5px rgba(21, 72, 56, 0.25)',
+                        'soft-card': '0 12px 30px -8px rgba(19, 56, 46, 0.08), 0 0 0 1px rgba(226, 210, 181, 0.8)',
+                        'hover-card': '0 20px 40px -10px rgba(19, 56, 46, 0.14), 0 0 0 1px rgba(19, 56, 46, 0.3)',
+                        'pink-glow': '0 8px 24px -4px rgba(255, 62, 165, 0.35)',
+                        'forest-glow': '0 10px 28px -5px rgba(19, 56, 46, 0.3)',
                     }
                 }
             }
@@ -54,236 +62,240 @@
 
     <style>
         body {
-            background-color: #FAF7EE;
-            color: #112D25;
+            background-color: #FAF5E8;
+            color: #13382E;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        h1, h2, h3, h4, .font-heading {
-            font-family: 'Space Grotesk', sans-serif;
-            letter-spacing: -0.02em;
+        h1, h2, h3, .font-serif {
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.015em;
         }
 
-        /* Subtle Ambient Architectural Grid */
+        /* Ambient Organic Pattern */
         .ambient-grid {
             position: fixed;
             inset: 0;
-            background-image: 
-                radial-gradient(circle, rgba(21, 72, 56, 0.07) 1.5px, transparent 1.5px);
-            background-size: 36px 36px;
+            background-image: radial-gradient(circle, rgba(19, 56, 46, 0.065) 1.5px, transparent 1.5px);
+            background-size: 34px 34px;
             pointer-events: none;
             z-index: -1;
         }
 
-        /* Smooth Floating Canvas for Subtle Dust Particles */
-        #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.75;
-        }
-
-        /* Architectural Card */
-        .arch-card {
-            background: #FFFFFF;
-            border: 1px solid rgba(216, 206, 185, 0.85);
-            border-radius: 1.5rem;
-            box-shadow: 0 12px 36px -10px rgba(17, 45, 37, 0.07);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .arch-card:hover {
-            border-color: rgba(21, 72, 56, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 24px 50px -12px rgba(17, 45, 37, 0.14);
-        }
-
-        /* Rectangular Profile Showcase */
-        .profile-rect-frame {
+        /* Profile Showcase Frame (Rectangular) */
+        .profile-rect-card {
             position: relative;
             width: 100%;
-            max-width: 380px;
+            max-width: 390px;
             margin: 0 auto;
-            border-radius: 1.75rem;
+            border-radius: 2rem;
             padding: 10px;
-            background: linear-gradient(145deg, #FFFFFF, #EAE4D5);
-            border: 1.5px solid rgba(21, 72, 56, 0.2);
-            box-shadow: 0 25px 60px -15px rgba(17, 45, 37, 0.2);
+            background: #FFFFFF;
+            border: 2px solid #E2D2B5;
+            box-shadow: 0 25px 50px -12px rgba(19, 56, 46, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
-        .profile-rect-frame img {
+        .profile-rect-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -15px rgba(19, 56, 46, 0.22);
+            border-color: #13382E;
+        }
+
+        .profile-rect-card img {
             width: 100%;
             height: 440px;
             object-fit: cover;
             object-position: top center;
-            border-radius: 1.25rem;
-            box-shadow: 0 10px 25px rgba(17, 45, 37, 0.12);
-            transition: transform 0.6s ease, filter 0.6s ease;
+            border-radius: 1.5rem;
+            display: block;
         }
 
-        .profile-rect-frame:hover img {
-            transform: scale(1.02);
+        /* Hot Pink Sticker Pill Badge */
+        .pink-sticker {
+            background-color: #FF3EA5;
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(255, 62, 165, 0.35);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        .pink-sticker:hover {
+            transform: rotate(0deg) scale(1.05);
         }
 
-        /* Subtle Corner Accent Markers */
-        .corner-accent {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-color: #154838;
+        /* Elegant Card Base */
+        .card-cream {
+            background-color: #FFFFFF;
+            border: 1px solid #E2D2B5;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -8px rgba(19, 56, 46, 0.06);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-cream:hover {
+            border-color: rgba(19, 56, 46, 0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px -10px rgba(19, 56, 46, 0.12);
         }
 
         /* Typing Caret */
         .type-caret::after {
             content: '';
             display: inline-block;
-            width: 2.5px;
+            width: 3px;
             height: 1.1em;
-            background-color: #154838;
+            background-color: #FF3EA5;
             margin-left: 5px;
             vertical-align: middle;
             animation: blink 1s step-end infinite;
         }
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* Scroll Reveal Effect */
+        /* Scroll Reveals */
         .reveal-up {
             opacity: 0;
             transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-up.active {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Custom Scrollbar in Emerald & Ivory */
+        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #FAF7EE; }
-        ::-webkit-scrollbar-thumb { background: #D8CEB9; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #154838; }
+        ::-webkit-scrollbar-track { background: #FAF5E8; }
+        ::-webkit-scrollbar-thumb { background: #E2D2B5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #13382E; }
     </style>
 </head>
-<body class="selection:bg-palette-emerald/20 selection:text-palette-forest">
+<body class="selection:bg-pink-hot selection:text-white">
 
     <div class="ambient-grid"></div>
-    <canvas id="particle-canvas"></canvas>
 
-    <!-- Modern Ivory & Emerald Architectural Navbar -->
-    <header class="fixed top-0 left-0 w-full z-50 py-4 px-6 md:px-12 backdrop-blur-md bg-palette-ivory/85 border-b border-palette-border/60 transition-all">
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 py-4 px-6 md:px-12 backdrop-blur-md bg-butter-100/90 border-b border-butter-border">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
             <!-- Brand -->
             <a href="#hero" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-palette-forest flex items-center justify-center text-palette-ivory font-bold text-sm shadow-md group-hover:rotate-6 transition-transform">
-                    WQ
+                <div class="w-10 h-10 rounded-xl bg-forest-800 text-butter-100 flex items-center justify-center font-serif text-lg font-bold shadow-md group-hover:rotate-6 transition-transform">
+                    W
                 </div>
-                <div class="flex flex-col">
-                    <span class="font-heading font-bold text-lg text-palette-forest tracking-tight">
-                        Wahab<span class="text-palette-emerald">.ai</span>
+                <div>
+                    <span class="font-serif font-bold text-xl text-forest-800 tracking-tight flex items-center gap-1.5">
+                        Wahab Qadeer
+                        <span class="w-2 h-2 rounded-full bg-pink-hot animate-pulse inline-block"></span>
                     </span>
-                    <span class="text-[10px] font-code tracking-widest text-palette-muted uppercase -mt-1">
-                        BS AI @ BIIT
+                    <span class="text-[10px] font-code uppercase tracking-wider text-forest-700/70 block -mt-0.5">
+                        BS AI • BIIT
                     </span>
                 </div>
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-palette-forest/80">
-                <a href="#about" class="hover:text-palette-emerald transition-colors">About</a>
-                <a href="#skills" class="hover:text-palette-emerald transition-colors">Skills &amp; Telemetry</a>
-                <a href="#projects" class="hover:text-palette-emerald transition-colors">Projects</a>
-                <a href="#focus" class="hover:text-palette-emerald transition-colors">Specialization</a>
-                <a href="#connect" class="px-5 py-2.5 rounded-full bg-palette-forest text-palette-ivory hover:bg-palette-emerald transition-all shadow-md shadow-palette-forest/15">
-                    Get in Touch
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-forest-800">
+                <a href="#about" class="hover:text-pink-hot transition-colors">About</a>
+                <a href="#skills" class="hover:text-pink-hot transition-colors">Telemetry &amp; Skills</a>
+                <a href="#projects" class="hover:text-pink-hot transition-colors">Projects</a>
+                <a href="#focus" class="hover:text-pink-hot transition-colors">Specialization</a>
+                <a href="#connect" class="px-5 py-2.5 rounded-full bg-forest-800 text-butter-100 hover:bg-forest-900 transition-all shadow-md flex items-center gap-2">
+                    <span>Contact</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-pink-hot"></i>
                 </a>
             </nav>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-toggle" class="md:hidden text-palette-forest text-xl focus:outline-none p-2" aria-label="Toggle Navigation">
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-toggle" class="md:hidden text-forest-800 text-xl p-2 focus:outline-none" aria-label="Toggle Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
 
-        <!-- Mobile Nav Menu -->
-        <div id="mobile-nav" class="hidden md:hidden pt-4 pb-2 border-t border-palette-border mt-3 flex flex-col gap-3 font-medium">
-            <a href="#about" class="px-2 py-1 text-palette-forest hover:text-palette-emerald">About</a>
-            <a href="#skills" class="px-2 py-1 text-palette-forest hover:text-palette-emerald">Skills &amp; Telemetry</a>
-            <a href="#projects" class="px-2 py-1 text-palette-forest hover:text-palette-emerald">Projects</a>
-            <a href="#focus" class="px-2 py-1 text-palette-forest hover:text-palette-emerald">Specialization</a>
-            <a href="#connect" class="px-2 py-1 text-palette-emerald font-bold">Get in Touch</a>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t border-butter-border mt-3 flex flex-col gap-3 font-medium text-forest-800">
+            <a href="#about" class="px-2 py-1 hover:text-pink-hot">About</a>
+            <a href="#skills" class="px-2 py-1 hover:text-pink-hot">Telemetry &amp; Skills</a>
+            <a href="#projects" class="px-2 py-1 hover:text-pink-hot">Projects</a>
+            <a href="#focus" class="px-2 py-1 hover:text-pink-hot">Specialization</a>
+            <a href="#connect" class="px-2 py-1 text-pink-hot font-bold">Contact</a>
         </div>
     </header>
 
     <main class="pt-28">
 
         <!-- Hero Section -->
-        <section id="hero" class="min-h-[86vh] flex items-center justify-center px-6 md:px-12 py-12">
+        <section id="hero" class="min-h-[85vh] flex items-center justify-center px-6 md:px-12 py-12">
             <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <!-- Left Column: Bio & Title -->
+                <!-- Left Column -->
                 <div class="lg:col-span-7 space-y-6 order-2 lg:order-1 reveal-up">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-palette-cream border border-palette-border text-palette-emerald text-xs font-semibold uppercase tracking-wider font-code">
-                        <span class="w-2 h-2 rounded-full bg-palette-brightEmerald animate-ping"></span>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-800 text-butter-100 text-xs font-code uppercase tracking-wider font-semibold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-pink-hot animate-ping"></span>
                         Barani Institute of Information Technology (BIIT)
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-palette-forest leading-[1.12]">
-                        Hi, I'm <span class="text-palette-emerald underline decoration-palette-amber/40 decoration-wavy decoration-2">Wahab Qadeer</span> 👋
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-forest-900 leading-[1.12]">
+                        Logical, but make it <span class="italic text-pink-hot underline decoration-forest-800/30 decoration-wavy decoration-2">impactful.</span>
                     </h1>
 
-                    <div class="text-xl sm:text-2xl font-medium text-palette-forest/80 h-9 flex items-center">
-                        <span id="typing-text" class="text-palette-emerald font-semibold font-code type-caret"></span>
+                    <div class="text-xl sm:text-2xl font-medium text-forest-800 h-9 flex items-center">
+                        <span class="font-code text-forest-700 font-semibold" id="typing-text"></span><span class="type-caret"></span>
                     </div>
 
-                    <p class="text-palette-muted text-base sm:text-lg leading-relaxed max-w-2xl">
-                        Undergraduate Computer Science &amp; Artificial Intelligence student architecting production-ready web platforms, object-oriented systems in <strong class="text-palette-forest">Java</strong> &amp; <strong class="text-palette-forest">C++</strong>, intelligent algorithms in <strong class="text-palette-forest">Python</strong>, and modern reactive frontends with <strong class="text-palette-forest">React.js</strong>.
+                    <p class="text-forest-700/80 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        I'm <strong class="text-forest-900 font-bold">Wahab Qadeer</strong>, an Artificial Intelligence undergraduate student building production software. Architecting object-oriented desktop foundations in <strong class="text-forest-900">Java &amp; C++</strong>, responsive web applications in <strong class="text-forest-900">React &amp; JavaScript</strong>, and algorithmic logic in <strong class="text-forest-900">Python</strong>.
                     </p>
 
-                    <!-- Architectural Quote Banner -->
-                    <div class="p-5 rounded-2xl bg-palette-cream/80 border-l-4 border-l-palette-emerald border border-palette-border/80 text-sm text-palette-forest/90 italic shadow-sm relative">
-                        <i class="fa-solid fa-quote-left text-palette-emerald/30 text-2xl absolute top-3 left-3"></i>
-                        <p class="pl-6 font-medium">
-                            "In an era of vast data, structured OOP architecture, algorithmic precision, and artificial intelligence form the core foundation of lasting engineering solutions."
-                        </p>
+                    <!-- Quote Block -->
+                    <div class="p-5 rounded-2xl bg-white border border-butter-border shadow-sm relative">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-quote-left text-pink-hot text-xl mt-0.5"></i>
+                            <p class="font-serif italic text-sm text-forest-800 leading-relaxed">
+                                "Structured OOP principles, algorithmic intelligence, and human-centered web design are the definitive levers of real-world software engineering."
+                            </p>
+                        </div>
                     </div>
 
-                    <!-- Call to Actions -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#projects" class="px-7 py-3.5 rounded-xl bg-palette-forest text-palette-ivory font-bold text-sm hover:bg-palette-emerald transition-all shadow-emerald-glow flex items-center gap-2">
+                        <a href="#projects" class="px-7 py-3.5 rounded-xl bg-forest-800 text-butter-100 font-bold text-sm hover:bg-forest-900 transition-all shadow-forest-glow flex items-center gap-2">
                             <span>Explore Projects</span>
-                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                            <i class="fa-solid fa-arrow-down text-xs text-pink-hot"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/wahab-qadeer/" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl arch-card text-palette-forest hover:text-palette-emerald font-semibold text-sm transition-all flex items-center gap-2">
-                            <i class="fa-brands fa-linkedin text-palette-emerald text-base"></i>
-                            <span>LinkedIn Profile</span>
+                        <a href="#connect" class="px-7 py-3.5 rounded-xl bg-white text-forest-800 border border-butter-border hover:border-pink-hot font-bold text-sm transition-all flex items-center gap-2 shadow-sm">
+                            <i class="fa-regular fa-paper-plane text-pink-hot"></i>
+                            <span>Get in Touch</span>
                         </a>
-                        <a href="https://github.com/wahab-qadeer" target="_blank" rel="noopener noreferrer" class="px-4 py-3.5 rounded-xl arch-card text-palette-forest hover:text-palette-emerald transition-all flex items-center" title="GitHub">
-                            <i class="fa-brands fa-github text-lg"></i>
-                        </a>
+                        <div class="pink-sticker px-3.5 py-1.5 rounded-full text-xs font-bold font-code tracking-wide uppercase inline-flex items-center gap-1.5 cursor-default">
+                            <i class="fa-solid fa-bolt text-xs"></i> 2026 Ready
+                        </div>
                     </div>
                 </div>
 
                 <!-- Right Column: Rectangular Profile Frame -->
                 <div class="lg:col-span-5 flex justify-center order-1 lg:order-2 reveal-up">
-                    <div class="profile-rect-frame">
+                    <div class="profile-rect-card">
                         <img 
                             src="WhatsApp Image 2026-08-13 at 1.09.24 PM_2.jpeg" 
-                            alt="Wahab Qadeer" 
-                            onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'"
+                            alt="Wahab Qadeer Profile" 
+                            onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'"
                         >
-                        <!-- Status Badge Overlay -->
-                        <div class="absolute -bottom-4 right-6 bg-white px-4 py-2.5 rounded-xl border border-palette-border shadow-lg flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-palette-brightEmerald animate-pulse"></span>
-                            <div class="flex flex-col text-left">
-                                <span class="text-[11px] font-bold text-palette-forest uppercase font-code">BS (AI) Student</span>
-                                <span class="text-[10px] text-palette-muted">BIIT • Software &amp; AI</span>
+                        <!-- Floating Hot Pink Accent Tag -->
+                        <div class="absolute -top-3 -right-3 pink-sticker px-4 py-2 rounded-xl text-xs font-bold font-serif shadow-lg">
+                            Wahab Qadeer
+                        </div>
+
+                        <!-- Status Badge -->
+                        <div class="absolute -bottom-4 left-6 right-6 bg-forest-800 text-butter-100 px-4 py-3 rounded-xl border border-forest-border shadow-xl flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-pink-hot animate-pulse"></span>
+                                <div>
+                                    <div class="text-xs font-bold font-code leading-none">BS(AI) STUDENT</div>
+                                    <div class="text-[10px] text-butter-200 mt-0.5">Barani Institute of Info Tech</div>
+                                </div>
                             </div>
+                            <span class="text-xs font-bold text-pink-hot">BIIT</span>
                         </div>
                     </div>
                 </div>
@@ -291,247 +303,266 @@
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="py-20 px-6 md:px-12 bg-palette-cream/40 border-t border-palette-border/70">
+        <!-- About Section (Fixed: ZERO Empty Whitespace) -->
+        <section id="about" class="py-20 px-6 md:px-12 bg-butter-200/40 border-t border-butter-border">
             <div class="max-w-7xl mx-auto">
-                <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
-                    <span class="text-xs uppercase tracking-widest text-palette-emerald font-code font-bold">Academic Profile</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-palette-forest mt-1.5">Engineering Foundation &amp; Focus</h2>
-                    <div class="w-16 h-1 bg-palette-emerald mx-auto mt-4 rounded-full"></div>
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+                    <span class="text-xs uppercase tracking-widest text-pink-hot font-code font-bold">Academic Foundation</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-forest-900 mt-1">Disciplined Engineering &amp; Computer Science</h2>
+                    <div class="w-16 h-1 bg-forest-800 mx-auto mt-4 rounded-full"></div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Bio Detail Card -->
-                    <div class="lg:col-span-2 arch-card p-8 sm:p-10 reveal-up">
-                        <div class="flex items-center gap-3 mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-palette-cream border border-palette-border flex items-center justify-center text-palette-emerald text-xl">
-                                <i class="fa-solid fa-graduation-cap"></i>
+                <!-- Balanced 2-Column Grid (No dead space) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Left Column: Biography & Milestones -->
+                    <div class="lg:col-span-7 card-cream p-8 sm:p-10 flex flex-col justify-between reveal-up">
+                        <div>
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-forest-800 text-butter-100 flex items-center justify-center text-xl font-bold shadow-sm">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-forest-900">Barani Institute of Information Technology</h3>
+                                    <p class="text-xs text-forest-700/80 font-code uppercase tracking-wider">Bachelor of Science in Artificial Intelligence (BS AI)</p>
+                                </div>
                             </div>
-                            <div>
-                                <h3 class="text-2xl font-bold text-palette-forest">Barani Institute of Information Technology</h3>
-                                <p class="text-xs text-palette-muted uppercase tracking-wider font-code">Bachelor of Science in Artificial Intelligence</p>
-                            </div>
+
+                            <p class="text-forest-700 leading-relaxed text-sm sm:text-base mb-4">
+                                My academic journey at <strong class="text-forest-900 font-semibold">BIIT Rawalpindi</strong> is founded upon deep computer science principles. I bridge rigorous coursework in Data Structures, Object-Oriented Software Design (Java &amp; C++), and Database Engineering (SQL) with modern frontend development in React and algorithmic intelligence in Python.
+                            </p>
+                            
+                            <p class="text-forest-700/80 leading-relaxed text-sm sm:text-base mb-6">
+                                I prioritize production readiness over theoretical prototypes. Whether architecting relational database schemas, engineering real-time complaint management platforms for competitions (NEXUS 2026), or structuring clean React components, my focus is always on maintainability and clarity.
+                            </p>
                         </div>
 
-                        <p class="text-palette-forest/80 leading-relaxed text-sm sm:text-base mb-4">
-                            My computer science studies at <strong class="text-palette-forest">BIIT</strong> focus on bridging strong analytical thinking with practical software design. Rather than relying on superficial implementations, I emphasize writing robust code across object-oriented paradigms in <strong class="text-palette-forest">Java and C++</strong>, database engineering in <strong class="text-palette-forest">SQL</strong>, algorithmic intelligence in <strong class="text-palette-forest">Python</strong>, and production web interfaces in <strong class="text-palette-forest">React</strong>.
-                        </p>
-                        <p class="text-palette-muted leading-relaxed text-sm sm:text-base mb-8">
-                            From designing scalable desktop systems to shipping modern full-stack web applications for academic platforms like the NEXUS 2026 competition, every project is built with clean architecture, maintainability, and real-world utility in mind.
-                        </p>
-
-                        <!-- Highlights Quick Grid -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-palette-border">
-                            <div>
-                                <span class="text-[11px] uppercase tracking-wider text-palette-muted font-code block">Degree</span>
-                                <span class="font-bold text-sm text-palette-forest">BS AI</span>
-                            </div>
-                            <div>
-                                <span class="text-[11px] uppercase tracking-wider text-palette-muted font-code block">Institution</span>
-                                <span class="font-bold text-sm text-palette-forest">BIIT Rawalpindi</span>
-                            </div>
-                            <div>
-                                <span class="text-[11px] uppercase tracking-wider text-palette-muted font-code block">Core Paradigm</span>
-                                <span class="font-bold text-sm text-palette-forest">OOP &amp; DSA</span>
-                            </div>
-                            <div>
-                                <span class="text-[11px] uppercase tracking-wider text-palette-muted font-code block">Web Focus</span>
-                                <span class="font-bold text-sm text-palette-forest">React &amp; Modern JS</span>
+                        <!-- Integrated Academic Milestones (Fills the previous blank space completely) -->
+                        <div class="pt-6 border-t border-butter-border">
+                            <h4 class="text-xs uppercase font-code tracking-wider text-forest-800 font-bold mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-timeline text-pink-hot"></i> Key Academic Milestones
+                            </h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                                <div class="p-3 rounded-xl bg-butter-100 border border-butter-border">
+                                    <span class="text-[10px] text-forest-700/70 font-code block">DEGREE</span>
+                                    <span class="font-bold text-forest-900">BS (AI)</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-butter-100 border border-butter-border">
+                                    <span class="text-[10px] text-forest-700/70 font-code block">INSTITUTE</span>
+                                    <span class="font-bold text-forest-900">BIIT</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-butter-100 border border-butter-border">
+                                    <span class="text-[10px] text-forest-700/70 font-code block">FOUNDATION</span>
+                                    <span class="font-bold text-forest-900">Java &amp; OOP</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-butter-100 border border-butter-border">
+                                    <span class="text-[10px] text-forest-700/70 font-code block">DEV STACK</span>
+                                    <span class="font-bold text-forest-900">React &amp; Python</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Highlight Pillars -->
-                    <div class="space-y-6 reveal-up">
-                        <div class="arch-card p-6 border-l-4 border-l-palette-forest">
-                            <div class="w-10 h-10 rounded-lg bg-palette-forest/10 flex items-center justify-center text-palette-forest mb-3">
-                                <i class="fa-solid fa-code"></i>
+                    <!-- Right Column: 3 Pillar Cards (Height aligned) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-5 reveal-up">
+                        
+                        <div class="card-cream p-6 flex-1 flex flex-col justify-center border-l-4 border-l-forest-800">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-lg bg-forest-800/10 text-forest-800 flex items-center justify-center text-sm font-bold">
+                                    <i class="fa-solid fa-cubes"></i>
+                                </div>
+                                <h4 class="font-bold text-forest-900 text-base">Object-Oriented Architecture</h4>
                             </div>
-                            <h4 class="font-bold text-palette-forest text-base mb-1">Object-Oriented Architecture</h4>
-                            <p class="text-xs text-palette-muted leading-relaxed">
-                                Designing modular and maintainable systems utilizing OOP principles (Encapsulation, Polymorphism, Inheritance) in Java and C++.
+                            <p class="text-xs text-forest-700 leading-relaxed">
+                                Modular software systems in Java &amp; C++ incorporating clean design patterns, polymorphism, inheritance hierarchies, and JDBC database bridges.
                             </p>
                         </div>
 
-                        <div class="arch-card p-6 border-l-4 border-l-palette-emerald">
-                            <div class="w-10 h-10 rounded-lg bg-palette-emerald/10 flex items-center justify-center text-palette-emerald mb-3">
-                                <i class="fa-brands fa-react"></i>
+                        <div class="card-cream p-6 flex-1 flex flex-col justify-center border-l-4 border-l-pink-hot">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-lg bg-pink-soft text-pink-hot flex items-center justify-center text-sm font-bold">
+                                    <i class="fa-brands fa-react"></i>
+                                </div>
+                                <h4 class="font-bold text-forest-900 text-base">Modern React &amp; JavaScript</h4>
                             </div>
-                            <h4 class="font-bold text-palette-forest text-base mb-1">Modern React &amp; JavaScript</h4>
-                            <p class="text-xs text-palette-muted leading-relaxed">
-                                Crafting high-performance client applications with modular React components, state hooks, and responsive Tailwind UI systems.
+                            <p class="text-xs text-forest-700 leading-relaxed">
+                                Client applications built with React functional components, state management hooks, responsive Tailwind CSS layouts, and seamless Axios API integrations.
                             </p>
                         </div>
 
-                        <div class="arch-card p-6 border-l-4 border-l-palette-amber">
-                            <div class="w-10 h-10 rounded-lg bg-palette-amber/10 flex items-center justify-center text-palette-amber mb-3">
-                                <i class="fa-solid fa-brain"></i>
+                        <div class="card-cream p-6 flex-1 flex flex-col justify-center border-l-4 border-l-forest-600">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-9 h-9 rounded-lg bg-forest-700/10 text-forest-700 flex items-center justify-center text-sm font-bold">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <h4 class="font-bold text-forest-900 text-base">Algorithmic Problem Solving</h4>
                             </div>
-                            <h4 class="font-bold text-palette-forest text-base mb-1">Algorithmic Intelligence</h4>
-                            <p class="text-xs text-palette-muted leading-relaxed">
-                                Implementing fundamental machine learning models, tree structures, graph algorithms, and logic systems in Python and C++.
+                            <p class="text-xs text-forest-700 leading-relaxed">
+                                Python computational logic, binary trees, dynamic graph algorithms, and machine learning pipelines designed for robust optimization.
                             </p>
                         </div>
+
                     </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- Skills & Unique Developer Telemetry Graphs -->
-        <section id="skills" class="py-20 px-6 md:px-12 border-t border-palette-border/70">
+        <!-- Skills & Unique Eye-Catching Telemetry Charts -->
+        <section id="skills" class="py-20 px-6 md:px-12 border-t border-butter-border">
             <div class="max-w-7xl mx-auto">
-                <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
-                    <span class="text-xs uppercase tracking-widest text-palette-emerald font-code font-bold">Engineering Matrix</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-palette-forest mt-1.5">Developer Telemetry &amp; Skill Distribution</h2>
-                    <p class="text-palette-muted text-sm mt-3">Realistic telemetry analyzing language composition, problem-solving algorithms, and core paradigms.</p>
-                    <div class="w-16 h-1 bg-palette-emerald mx-auto mt-4 rounded-full"></div>
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+                    <span class="text-xs uppercase tracking-widest text-pink-hot font-code font-bold">Live Telemetry</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-forest-900 mt-1">Engineering Velocity &amp; Competency</h2>
+                    <p class="text-forest-700/80 text-sm mt-3">Visualizing real developer activity, code velocity, and multi-domain engineering proficiency.</p>
+                    <div class="w-16 h-1 bg-forest-800 mx-auto mt-4 rounded-full"></div>
                 </div>
 
-                <!-- Custom Interactive Charts -->
+                <!-- 2 Unique & Eye-Catching Charts -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
                     
-                    <!-- Chart 1: Codebase Distribution Polar/Doughnut Chart (Realistic Ratios) -->
-                    <div class="lg:col-span-5 arch-card p-6 sm:p-8 reveal-up flex flex-col justify-between">
+                    <!-- Unique Chart 1: Spline Area Wave Chart (Engineering Velocity) -->
+                    <div class="lg:col-span-7 card-cream p-6 sm:p-8 reveal-up flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between pb-3 border-b border-palette-border">
+                            <div class="flex items-center justify-between pb-3 border-b border-butter-border">
                                 <div>
-                                    <h3 class="text-base font-bold text-palette-forest flex items-center gap-2">
-                                        <i class="fa-solid fa-chart-pie text-palette-emerald"></i> Codebase Composition
+                                    <h3 class="text-base font-bold text-forest-900 flex items-center gap-2">
+                                        <i class="fa-solid fa-chart-line text-pink-hot"></i> Code Velocity &amp; Commit Trajectory
                                     </h3>
-                                    <p class="text-xs text-palette-muted">Language volume across active project repositories</p>
+                                    <p class="text-xs text-forest-700/70">Development velocity across core full-stack iterations (LOC &amp; Commits)</p>
                                 </div>
-                                <span class="text-[11px] font-code text-palette-emerald bg-palette-cream px-2 py-0.5 rounded border border-palette-border">
-                                    Source Stats
+                                <span class="pink-sticker text-[11px] font-code px-2.5 py-0.5 rounded-full font-bold">
+                                    Verified
                                 </span>
                             </div>
-                            <div class="relative w-full h-[270px] mt-4 flex items-center justify-center">
-                                <canvas id="compositionChart"></canvas>
+                            <div class="relative w-full h-[280px] mt-4">
+                                <canvas id="velocityChart"></canvas>
                             </div>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 pt-4 border-t border-palette-border text-center text-xs">
-                            <div><span class="text-palette-muted block">React/JS</span><span class="font-bold text-palette-forest">34%</span></div>
-                            <div><span class="text-palette-muted block">Java OOP</span><span class="font-bold text-palette-forest">26%</span></div>
-                            <div><span class="text-palette-muted block">C++ &amp; Py</span><span class="font-bold text-palette-forest">28%</span></div>
+                        <div class="grid grid-cols-3 gap-2 pt-4 border-t border-butter-border text-center text-xs mt-3">
+                            <div><span class="text-forest-700/70 block">Avg Weekly Velocity</span><span class="font-bold text-forest-900">1,420 LOC</span></div>
+                            <div><span class="text-forest-700/70 block">Active Repos</span><span class="font-bold text-forest-900">8 Projects</span></div>
+                            <div><span class="text-forest-700/70 block">Commit Streak</span><span class="font-bold text-pink-hot">Consistent</span></div>
                         </div>
                     </div>
 
-                    <!-- Chart 2: Architectural Radar Chart -->
-                    <div class="lg:col-span-7 arch-card p-6 sm:p-8 reveal-up flex flex-col justify-between">
+                    <!-- Unique Chart 2: Smooth Systems Radar Wave -->
+                    <div class="lg:col-span-5 card-cream p-6 sm:p-8 reveal-up flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between pb-3 border-b border-palette-border">
+                            <div class="flex items-center justify-between pb-3 border-b border-butter-border">
                                 <div>
-                                    <h3 class="text-base font-bold text-palette-forest flex items-center gap-2">
-                                        <i class="fa-solid fa-network-wired text-palette-forest"></i> Architectural Competencies
+                                    <h3 class="text-base font-bold text-forest-900 flex items-center gap-2">
+                                        <i class="fa-solid fa-hexagon-nodes text-forest-800"></i> Systems Architecture Dial
                                     </h3>
-                                    <p class="text-xs text-palette-muted">Multi-axis technical evaluation across software engineering disciplines</p>
+                                    <p class="text-xs text-forest-700/70">Multi-domain proficiency balancing CS and production web</p>
                                 </div>
-                                <span class="text-[11px] font-code text-palette-forest bg-palette-cream px-2 py-0.5 rounded border border-palette-border">
-                                    Proficiency
+                                <span class="bg-forest-800 text-butter-100 text-[10px] font-code px-2 py-0.5 rounded font-bold">
+                                    Dial
                                 </span>
                             </div>
-                            <div class="relative w-full h-[270px] mt-4 flex items-center justify-center">
-                                <canvas id="radarTelemetryChart"></canvas>
+                            <div class="relative w-full h-[280px] mt-4 flex items-center justify-center">
+                                <canvas id="radarChart"></canvas>
                             </div>
                         </div>
-                        <div class="text-xs text-palette-muted text-center pt-3 border-t border-palette-border">
-                            Evaluated across university coursework, competitive hackathon development, and verified project code.
+                        <div class="text-xs text-forest-700/80 text-center pt-3 border-t border-butter-border mt-3">
+                            High specialization across Java OOP, Frontend React, C++ Algorithms, and SQL schemas.
                         </div>
                     </div>
 
                 </div>
 
-                <!-- Structured Technical Skill Matrix -->
+                <!-- Structured Technical Competencies -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-up">
                     
-                    <!-- Group 1: Java & C++ OOP -->
-                    <div class="arch-card p-6">
-                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-palette-border">
-                            <div class="w-10 h-10 rounded-lg bg-palette-forest/10 flex items-center justify-center text-palette-forest text-lg">
+                    <!-- Stack 1 -->
+                    <div class="card-cream p-6">
+                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-butter-border">
+                            <div class="w-10 h-10 rounded-xl bg-forest-800 text-butter-100 flex items-center justify-center text-lg font-bold">
                                 <i class="fa-brands fa-java"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-palette-forest text-base">Java, C++ &amp; OOP</h4>
-                                <span class="text-[11px] text-palette-muted font-code">Software Architecture</span>
+                                <h4 class="font-bold text-forest-900 text-base">Java, C++ &amp; OOP</h4>
+                                <span class="text-[11px] text-forest-700/70 font-code">Software Architecture</span>
                             </div>
                         </div>
                         <ul class="space-y-3 text-xs">
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Java Object-Oriented Design</span>
-                                <span class="font-code text-palette-emerald font-semibold">92%</span>
+                                <span class="text-forest-800 font-semibold">Java Object-Oriented Design</span>
+                                <span class="font-code text-forest-800 font-bold bg-butter-100 px-2 py-0.5 rounded border border-butter-border">92%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">C++ Logic &amp; Memory Basics</span>
-                                <span class="font-code text-palette-emerald font-semibold">88%</span>
+                                <span class="text-forest-800 font-semibold">C++ Logic &amp; Memory Basics</span>
+                                <span class="font-code text-forest-800 font-bold bg-butter-100 px-2 py-0.5 rounded border border-butter-border">88%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Data Structures (Trees, Graphs)</span>
-                                <span class="font-code text-palette-emerald font-semibold">90%</span>
+                                <span class="text-forest-800 font-semibold">Data Structures (Trees &amp; Graphs)</span>
+                                <span class="font-code text-forest-800 font-bold bg-butter-100 px-2 py-0.5 rounded border border-butter-border">90%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Digital Logic &amp; Systems (DLD)</span>
-                                <span class="font-code text-palette-emerald font-semibold">86%</span>
+                                <span class="text-forest-800 font-semibold">Digital Logic Design (DLD)</span>
+                                <span class="font-code text-forest-800 font-bold bg-butter-100 px-2 py-0.5 rounded border border-butter-border">86%</span>
                             </li>
                         </ul>
                     </div>
 
-                    <!-- Group 2: Modern Web Stack -->
-                    <div class="arch-card p-6">
-                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-palette-border">
-                            <div class="w-10 h-10 rounded-lg bg-palette-emerald/10 flex items-center justify-center text-palette-emerald text-lg">
+                    <!-- Stack 2 -->
+                    <div class="card-cream p-6">
+                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-butter-border">
+                            <div class="w-10 h-10 rounded-xl bg-pink-soft text-pink-hot flex items-center justify-center text-lg font-bold">
                                 <i class="fa-brands fa-react"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-palette-forest text-base">React &amp; Modern JS</h4>
-                                <span class="text-[11px] text-palette-muted font-code">Web Application Stack</span>
+                                <h4 class="font-bold text-forest-900 text-base">React &amp; Modern JS</h4>
+                                <span class="text-[11px] text-forest-700/70 font-code">Frontend Web Platform</span>
                             </div>
                         </div>
                         <ul class="space-y-3 text-xs">
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">JavaScript (ES6+, Async, DOM)</span>
-                                <span class="font-code text-palette-emerald font-semibold">91%</span>
+                                <span class="text-forest-800 font-semibold">JavaScript (ES6+, Async, DOM)</span>
+                                <span class="font-code text-pink-hot font-bold bg-pink-soft px-2 py-0.5 rounded border border-pink-hot/30">92%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">React.js &amp; Component Hooks</span>
-                                <span class="font-code text-palette-emerald font-semibold">89%</span>
+                                <span class="text-forest-800 font-semibold">React.js Component Hooks</span>
+                                <span class="font-code text-pink-hot font-bold bg-pink-soft px-2 py-0.5 rounded border border-pink-hot/30">89%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Tailwind CSS &amp; UI Styling</span>
-                                <span class="font-code text-palette-emerald font-semibold">93%</span>
+                                <span class="text-forest-800 font-semibold">Tailwind CSS &amp; UI Systems</span>
+                                <span class="font-code text-pink-hot font-bold bg-pink-soft px-2 py-0.5 rounded border border-pink-hot/30">93%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">REST API Integration &amp; Axios</span>
-                                <span class="font-code text-palette-emerald font-semibold">87%</span>
+                                <span class="text-forest-800 font-semibold">REST API Integration &amp; Axios</span>
+                                <span class="font-code text-pink-hot font-bold bg-pink-soft px-2 py-0.5 rounded border border-pink-hot/30">88%</span>
                             </li>
                         </ul>
                     </div>
 
-                    <!-- Group 3: Python, Data & Tools -->
-                    <div class="arch-card p-6">
-                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-palette-border">
-                            <div class="w-10 h-10 rounded-lg bg-palette-amber/10 flex items-center justify-center text-palette-amber text-lg">
+                    <!-- Stack 3 -->
+                    <div class="card-cream p-6">
+                        <div class="flex items-center gap-3 mb-5 pb-3 border-b border-butter-border">
+                            <div class="w-10 h-10 rounded-xl bg-forest-800 text-butter-100 flex items-center justify-center text-lg font-bold">
                                 <i class="fa-brands fa-python"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-palette-forest text-base">Python, SQL &amp; Tools</h4>
-                                <span class="text-[11px] text-palette-muted font-code">Data &amp; Infrastructure</span>
+                                <h4 class="font-bold text-forest-900 text-base">Python, SQL &amp; Tools</h4>
+                                <span class="text-[11px] text-forest-700/70 font-code">Backend &amp; Database</span>
                             </div>
                         </div>
                         <ul class="space-y-3 text-xs">
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Python Core &amp; ML Foundations</span>
-                                <span class="font-code text-palette-emerald font-semibold">87%</span>
+                                <span class="text-forest-800 font-semibold">Python Core &amp; ML Pipelines</span>
+                                <span class="font-code text-forest-800 font-bold bg-butter-100 px-2 py-0.5 rounded border border-butter-border">88%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Relational SQL &amp; Database Design</span>
-                                <span class="font-code text-palette-emerald font-semibold">89%</span>
+                                <span class="text-forest-800 font-semibold">Relational SQL &amp; Normalization</span>
+                                <span class="font-code text-forest-800 font-bold bg-butter-100 px-2 py-0.5 rounded border border-butter-border">90%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Git Version Control &amp; GitHub</span>
-                                <span class="font-code text-palette-emerald font-semibold">90%</span>
+                                <span class="text-forest-800 font-semibold">Git, GitHub &amp; CI/CD Vercel</span>
+                                <span class="font-code text-forest-800 font-bold bg-butter-100 px-2 py-0.5 rounded border border-butter-border">90%</span>
                             </li>
                             <li class="flex items-center justify-between">
-                                <span class="text-palette-forest font-medium">Kotlin (Android Development)</span>
-                                <span class="font-code text-palette-amber font-semibold">Learning</span>
+                                <span class="text-forest-800 font-semibold">Kotlin (Android Development)</span>
+                                <span class="font-code text-forest-700 font-bold bg-butter-200 px-2 py-0.5 rounded">Learning</span>
                             </li>
                         </ul>
                     </div>
@@ -541,51 +572,51 @@
         </section>
 
         <!-- Featured Projects Section -->
-        <section id="projects" class="py-20 px-6 md:px-12 bg-palette-cream/40 border-t border-palette-border/70">
+        <section id="projects" class="py-20 px-6 md:px-12 bg-butter-200/40 border-t border-butter-border">
             <div class="max-w-7xl mx-auto">
                 <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
-                    <span class="text-xs uppercase tracking-widest text-palette-emerald font-code font-bold">Verified Portfolio</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-palette-forest mt-1.5">Featured Applications &amp; Systems</h2>
-                    <p class="text-palette-muted text-sm mt-3">Live deployed applications and verified repositories across React, Java OOP, C++, and Web technologies.</p>
-                    <div class="w-16 h-1 bg-palette-emerald mx-auto mt-4 rounded-full"></div>
+                    <span class="text-xs uppercase tracking-widest text-pink-hot font-code font-bold">Production Work</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-forest-900 mt-1">Featured Applications</h2>
+                    <p class="text-forest-700/80 text-sm mt-3">Verified live web platforms and architectural desktop repositories.</p>
+                    <div class="w-16 h-1 bg-forest-800 mx-auto mt-4 rounded-full"></div>
 
                     <!-- Filter Buttons -->
                     <div class="flex flex-wrap justify-center gap-3 mt-8" id="project-filters">
-                        <button class="filter-btn active px-5 py-2 rounded-xl text-xs font-semibold bg-palette-forest text-palette-ivory transition-all shadow-sm" data-filter="all">All Projects</button>
-                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold arch-card text-palette-forest hover:bg-palette-cream transition-all" data-filter="web">Web &amp; React</button>
-                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold arch-card text-palette-forest hover:bg-palette-cream transition-all" data-filter="software">Java &amp; C++ OOP</button>
+                        <button class="filter-btn active px-5 py-2 rounded-xl text-xs font-semibold bg-forest-800 text-butter-100 transition-all shadow-sm" data-filter="all">All Projects</button>
+                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold card-cream text-forest-800 hover:bg-butter-100 transition-all" data-filter="web">React &amp; Web</button>
+                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold card-cream text-forest-800 hover:bg-butter-100 transition-all" data-filter="software">Java &amp; C++ OOP</button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
                     
                     <!-- PROJECT 1: CampusConnect (NEXUS 2026 CodeNest) -->
-                    <div class="project-item arch-card p-7 flex flex-col justify-between border-2 border-palette-emerald/40 hover:border-palette-emerald reveal-up" data-category="web">
+                    <div class="project-item card-cream p-7 flex flex-col justify-between border-2 border-forest-800/40 hover:border-forest-800 reveal-up" data-category="web">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <div class="w-12 h-12 rounded-xl bg-palette-emerald/10 border border-palette-emerald/20 flex items-center justify-center text-palette-emerald text-2xl">
+                                <div class="w-12 h-12 rounded-xl bg-forest-800 text-butter-100 flex items-center justify-center text-2xl font-bold">
                                     <i class="fa-solid fa-graduation-cap"></i>
                                 </div>
-                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-palette-emerald/15 text-palette-emerald border border-palette-emerald/30 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-palette-brightEmerald animate-ping"></span> NEXUS'26 Finalist
+                                <span class="pink-sticker text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> NEXUS'26
                                 </span>
                             </div>
-                            <h3 class="text-xl font-bold text-palette-forest mb-2">CampusConnect (CodeNest)</h3>
-                            <p class="text-palette-muted text-xs leading-relaxed mb-6">
+                            <h3 class="text-xl font-bold text-forest-900 mb-2">CampusConnect (CodeNest)</h3>
+                            <p class="text-forest-700/80 text-xs leading-relaxed mb-6">
                                 Smart campus grievance and academic triage platform built for the NEXUS 2026 Competition. Features live department filtering, analytical dashboards, administrative queues, and responsive student submission portals.
                             </p>
                         </div>
                         <div>
                             <div class="flex flex-wrap gap-2 mb-5 font-code text-[11px]">
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-emerald font-semibold border border-palette-border">React.js</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-forest font-semibold border border-palette-border">JavaScript</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-muted font-semibold border border-palette-border">Tailwind UI</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">React.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-700 font-semibold border border-butter-border">Tailwind UI</span>
                             </div>
-                            <div class="pt-4 border-t border-palette-border flex items-center gap-3">
-                                <a href="https://nexus-26-code-nest.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-palette-emerald text-palette-ivory font-bold text-xs hover:bg-palette-forest transition-all flex items-center justify-center gap-1.5 shadow-sm">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+                            <div class="pt-4 border-t border-butter-border flex items-center gap-3">
+                                <a href="https://nexus-26-code-nest.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-forest-800 text-butter-100 font-bold text-xs hover:bg-forest-900 transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-pink-hot"></i> Live App
                                 </a>
-                                <a href="https://github.com/wahab-qadeer/nexus_26_CodeNest" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-palette-border bg-white text-palette-forest hover:bg-palette-cream font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <a href="https://github.com/wahab-qadeer/nexus_26_CodeNest" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-butter-border bg-butter-50 text-forest-800 hover:border-pink-hot font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
                                     <i class="fa-brands fa-github text-sm"></i> GitHub
                                 </a>
                             </div>
@@ -593,32 +624,32 @@
                     </div>
 
                     <!-- PROJECT 2: TaskFlow / Task Manager -->
-                    <div class="project-item arch-card p-7 flex flex-col justify-between border-2 border-palette-forest/30 hover:border-palette-forest reveal-up" data-category="web">
+                    <div class="project-item card-cream p-7 flex flex-col justify-between border-2 border-forest-800/40 hover:border-forest-800 reveal-up" data-category="web">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <div class="w-12 h-12 rounded-xl bg-palette-forest/10 border border-palette-forest/20 flex items-center justify-center text-palette-forest text-2xl">
+                                <div class="w-12 h-12 rounded-xl bg-forest-800/10 text-forest-800 flex items-center justify-center text-2xl font-bold">
                                     <i class="fa-solid fa-list-check"></i>
                                 </div>
-                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-palette-forest/10 text-palette-forest border border-palette-forest/20 flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-palette-forest animate-pulse"></span> Live SaaS
+                                <span class="bg-forest-800 text-butter-100 px-3 py-1 rounded-full text-[11px] font-bold font-code flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-pink-hot animate-pulse"></span> Live SaaS
                                 </span>
                             </div>
-                            <h3 class="text-xl font-bold text-palette-forest mb-2">TaskFlow (Task Manager)</h3>
-                            <p class="text-palette-muted text-xs leading-relaxed mb-6">
-                                A clean, productivity SaaS dashboard application designed with minimalist ivory and forest accents. Features robust task status pipelines, prioritized categories, state persistence, and responsive CRUD workflows.
+                            <h3 class="text-xl font-bold text-forest-900 mb-2">TaskFlow (Task Manager)</h3>
+                            <p class="text-forest-700/80 text-xs leading-relaxed mb-6">
+                                A clean, productivity SaaS dashboard application designed with minimalist typography and forest accents. Features robust task status pipelines, prioritized categories, state persistence, and responsive CRUD workflows.
                             </p>
                         </div>
                         <div>
                             <div class="flex flex-wrap gap-2 mb-5 font-code text-[11px]">
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-emerald font-semibold border border-palette-border">React.js</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-forest font-semibold border border-palette-border">JavaScript</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-muted font-semibold border border-palette-border">State Mgmt</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">React.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-700 font-semibold border border-butter-border">State Mgmt</span>
                             </div>
-                            <div class="pt-4 border-t border-palette-border flex items-center gap-3">
-                                <a href="https://task-manager-red-two-69.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-palette-forest text-palette-ivory font-bold text-xs hover:bg-palette-emerald transition-all flex items-center justify-center gap-1.5 shadow-sm">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+                            <div class="pt-4 border-t border-butter-border flex items-center gap-3">
+                                <a href="https://task-manager-red-two-69.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-forest-800 text-butter-100 font-bold text-xs hover:bg-forest-900 transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-pink-hot"></i> Live App
                                 </a>
-                                <a href="https://github.com/wahab-qadeer/Task_Manager" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-palette-border bg-white text-palette-forest hover:bg-palette-cream font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <a href="https://github.com/wahab-qadeer/Task_Manager" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-butter-border bg-butter-50 text-forest-800 hover:border-pink-hot font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
                                     <i class="fa-brands fa-github text-sm"></i> GitHub
                                 </a>
                             </div>
@@ -626,72 +657,72 @@
                     </div>
 
                     <!-- PROJECT 3: Smart Hospital Management System (Preserved) -->
-                    <div class="project-item arch-card p-7 flex flex-col justify-between reveal-up" data-category="software">
+                    <div class="project-item card-cream p-7 flex flex-col justify-between reveal-up" data-category="software">
                         <div>
-                            <div class="w-12 h-12 rounded-xl bg-palette-emerald/10 border border-palette-emerald/20 flex items-center justify-center text-palette-emerald text-2xl mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-forest-800 text-butter-100 flex items-center justify-center text-2xl font-bold mb-4">
                                 <i class="fa-solid fa-hospital"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-palette-forest mb-2">Smart Hospital Management System</h3>
-                            <p class="text-palette-muted text-xs leading-relaxed mb-6">
+                            <h3 class="text-xl font-bold text-forest-900 mb-2">Smart Hospital Management System</h3>
+                            <p class="text-forest-700/80 text-xs leading-relaxed mb-6">
                                 A comprehensive desktop hospital management application developed in Java. Built strictly adhering to OOP paradigms (Inheritance, Polymorphism, Encapsulation) with JDBC database integration for appointments and staff records.
                             </p>
                         </div>
                         <div>
                             <div class="flex flex-wrap gap-2 mb-4 font-code text-[11px]">
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-forest font-semibold border border-palette-border">Java</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-forest font-semibold border border-palette-border">OOP</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-emerald font-semibold border border-palette-border">SQL / JDBC</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">Java</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">OOP</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-700 font-semibold border border-butter-border">SQL / JDBC</span>
                             </div>
-                            <div class="pt-4 border-t border-palette-border text-xs text-palette-muted flex items-center gap-2">
-                                <i class="fa-solid fa-layer-group text-palette-emerald"></i>
+                            <div class="pt-4 border-t border-butter-border text-xs text-forest-700/80 flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-pink-hot"></i>
                                 <span>Desktop Software Architecture</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- PROJECT 4: Smart Irrigation System (Preserved) -->
-                    <div class="project-item arch-card p-7 flex flex-col justify-between reveal-up" data-category="software">
+                    <div class="project-item card-cream p-7 flex flex-col justify-between reveal-up" data-category="software">
                         <div>
-                            <div class="w-12 h-12 rounded-xl bg-palette-forest/10 border border-palette-forest/20 flex items-center justify-center text-palette-forest text-2xl mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-forest-800/10 text-forest-800 flex items-center justify-center text-2xl font-bold mb-4">
                                 <i class="fa-solid fa-seedling"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-palette-forest mb-2">Smart Irrigation System</h3>
-                            <p class="text-palette-muted text-xs leading-relaxed mb-6">
+                            <h3 class="text-xl font-bold text-forest-900 mb-2">Smart Irrigation System</h3>
+                            <p class="text-forest-700/80 text-xs leading-relaxed mb-6">
                                 A logic-driven automation application written in C++ to model precision agricultural water distribution. Formulates dynamic soil moisture checks, threshold calculations, and valve switching algorithms.
                             </p>
                         </div>
                         <div>
                             <div class="flex flex-wrap gap-2 mb-4 font-code text-[11px]">
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-forest font-semibold border border-palette-border">C++</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-emerald font-semibold border border-palette-border">Algorithm Design</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-muted font-semibold border border-palette-border">Automation</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">C++</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">Algorithm Design</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-700 font-semibold border border-butter-border">Automation</span>
                             </div>
-                            <div class="pt-4 border-t border-palette-border text-xs text-palette-muted flex items-center gap-2">
-                                <i class="fa-solid fa-microchip text-palette-forest"></i>
+                            <div class="pt-4 border-t border-butter-border text-xs text-forest-700/80 flex items-center gap-2">
+                                <i class="fa-solid fa-microchip text-forest-800"></i>
                                 <span>Algorithmic Logic Simulation</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- PROJECT 5: Weather Dashboard Website (Preserved) -->
-                    <div class="project-item arch-card p-7 flex flex-col justify-between reveal-up" data-category="web">
+                    <div class="project-item card-cream p-7 flex flex-col justify-between reveal-up" data-category="web">
                         <div>
-                            <div class="w-12 h-12 rounded-xl bg-palette-amber/10 border border-palette-amber/20 flex items-center justify-center text-palette-amber text-2xl mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-pink-soft text-pink-hot flex items-center justify-center text-2xl font-bold mb-4">
                                 <i class="fa-solid fa-cloud-sun"></i>
                             </div>
-                            <h3 class="text-xl font-bold text-palette-forest mb-2">Weather Forecast Website</h3>
-                            <p class="text-palette-muted text-xs leading-relaxed mb-6">
+                            <h3 class="text-xl font-bold text-forest-900 mb-2">Weather Forecast Website</h3>
+                            <p class="text-forest-700/80 text-xs leading-relaxed mb-6">
                                 A modern, responsive multi-page weather platform engineered with semantic HTML5 and CSS3 styling. Provides clear atmospheric forecasts, metric conversions, and responsive mobile-first layouts.
                             </p>
                         </div>
                         <div>
                             <div class="flex flex-wrap gap-2 mb-4 font-code text-[11px]">
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-forest font-semibold border border-palette-border">HTML5</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-forest font-semibold border border-palette-border">CSS3</span>
-                                <span class="px-2.5 py-1 rounded-md bg-palette-cream text-palette-muted font-semibold border border-palette-border">Responsive UI</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">HTML5</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-800 font-semibold border border-butter-border">CSS3</span>
+                                <span class="px-2.5 py-1 rounded-md bg-butter-100 text-forest-700 font-semibold border border-butter-border">Responsive UI</span>
                             </div>
-                            <div class="pt-4 border-t border-palette-border text-xs text-palette-muted flex items-center gap-2">
-                                <i class="fa-solid fa-display text-palette-amber"></i>
+                            <div class="pt-4 border-t border-butter-border text-xs text-forest-700/80 flex items-center gap-2">
+                                <i class="fa-solid fa-display text-pink-hot"></i>
                                 <span>Responsive Web Design</span>
                             </div>
                         </div>
@@ -701,128 +732,152 @@
             </div>
         </section>
 
-        <!-- Continuous Learning Section -->
-        <section id="focus" class="py-20 px-6 md:px-12 border-t border-palette-border/70">
+        <!-- Specialization Section -->
+        <section id="focus" class="py-20 px-6 md:px-12 border-t border-butter-border">
             <div class="max-w-7xl mx-auto">
-                <div class="arch-card p-8 sm:p-12 border border-palette-border bg-white reveal-up">
+                <div class="card-cream p-8 sm:p-12 border border-butter-border bg-white reveal-up">
                     <div class="text-center max-w-2xl mx-auto mb-10">
-                        <span class="text-xs font-code text-palette-emerald uppercase tracking-widest font-bold block mb-1.5">Ongoing Growth</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-palette-forest">Continuous Skill Specialization</h2>
+                        <span class="text-xs font-code text-pink-hot uppercase tracking-widest font-bold block mb-1">Continuous Development</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-forest-900">Current Focus &amp; Specialization</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div class="p-5 rounded-2xl bg-palette-cream/60 border border-palette-border">
-                            <div class="w-10 h-10 rounded-xl bg-palette-forest/10 flex items-center justify-center text-palette-forest mb-3">
-                                <i class="fa-brands fa-java text-lg"></i>
+                        <div class="p-5 rounded-2xl bg-butter-100/60 border border-butter-border">
+                            <div class="w-10 h-10 rounded-xl bg-forest-800 text-butter-100 flex items-center justify-center text-lg font-bold mb-3">
+                                <i class="fa-brands fa-java"></i>
                             </div>
-                            <h4 class="font-bold text-palette-forest text-sm">Advanced Java Frameworks</h4>
-                            <p class="text-xs text-palette-muted mt-1 leading-relaxed">Enterprise software architecture, design patterns, and multithreading.</p>
+                            <h4 class="font-bold text-forest-900 text-sm">Advanced Java OOP</h4>
+                            <p class="text-xs text-forest-700 mt-1 leading-relaxed">Enterprise software architecture, design patterns, and multithreading.</p>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-palette-cream/60 border border-palette-border">
-                            <div class="w-10 h-10 rounded-xl bg-palette-emerald/10 flex items-center justify-center text-palette-emerald mb-3">
-                                <i class="fa-brands fa-python text-lg"></i>
+                        <div class="p-5 rounded-2xl bg-butter-100/60 border border-butter-border">
+                            <div class="w-10 h-10 rounded-xl bg-pink-soft text-pink-hot flex items-center justify-center text-lg font-bold mb-3">
+                                <i class="fa-brands fa-python"></i>
                             </div>
-                            <h4 class="font-bold text-palette-forest text-sm">Python AI &amp; DSA</h4>
-                            <p class="text-xs text-palette-muted mt-1 leading-relaxed">Machine learning algorithms, NumPy/Pandas pipelines, and graph problems.</p>
+                            <h4 class="font-bold text-forest-900 text-sm">Python AI &amp; DSA</h4>
+                            <p class="text-xs text-forest-700 mt-1 leading-relaxed">Machine learning models, algorithmic pipelines, and graph problems.</p>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-palette-cream/60 border border-palette-border">
-                            <div class="w-10 h-10 rounded-xl bg-palette-amber/10 flex items-center justify-center text-palette-amber mb-3">
-                                <i class="fa-brands fa-react text-lg"></i>
+                        <div class="p-5 rounded-2xl bg-butter-100/60 border border-butter-border">
+                            <div class="w-10 h-10 rounded-xl bg-forest-800/10 text-forest-800 flex items-center justify-center text-lg font-bold mb-3">
+                                <i class="fa-brands fa-react"></i>
                             </div>
-                            <h4 class="font-bold text-palette-forest text-sm">Full Stack Ecosystems</h4>
-                            <p class="text-xs text-palette-muted mt-1 leading-relaxed">React routing, global state synchronization, and RESTful service design.</p>
+                            <h4 class="font-bold text-forest-900 text-sm">Full Stack Ecosystems</h4>
+                            <p class="text-xs text-forest-700 mt-1 leading-relaxed">React component state, global architecture, and REST API endpoints.</p>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-palette-cream/60 border border-palette-border">
-                            <div class="w-10 h-10 rounded-xl bg-palette-forest/10 flex items-center justify-center text-palette-forest mb-3">
-                                <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                        <div class="p-5 rounded-2xl bg-butter-100/60 border border-butter-border">
+                            <div class="w-10 h-10 rounded-xl bg-butter-300 text-forest-900 flex items-center justify-center text-lg font-bold mb-3">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
                             </div>
-                            <h4 class="font-bold text-palette-forest text-sm">Kotlin Development</h4>
-                            <p class="text-xs text-palette-muted mt-1 leading-relaxed">Modern Android UI layouts, lifecycle management, and mobile components.</p>
+                            <h4 class="font-bold text-forest-900 text-sm">Kotlin Development</h4>
+                            <p class="text-xs text-forest-700 mt-1 leading-relaxed">Modern Android UI layouts, lifecycle management, and mobile components.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Connect Section -->
-        <section id="connect" class="py-20 px-6 md:px-12 bg-palette-cream/30 border-t border-palette-border/70">
+        <!-- Connect Section (Fixed: Sleek Contact List Cards, No Raw Full URLs) -->
+        <section id="connect" class="py-20 px-6 md:px-12 bg-butter-200/50 border-t border-butter-border">
             <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <!-- Contact Details -->
+                <!-- Redesigned Contact Action Items (Fixing Picture 2) -->
                 <div class="lg:col-span-5 reveal-up space-y-6">
-                    <span class="text-xs uppercase tracking-widest text-palette-emerald font-code font-bold">Contact</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-palette-forest">Let's Connect &amp; Collaborate</h2>
-                    <p class="text-palette-muted text-sm leading-relaxed">
-                        Open to software engineering collaborations, academic AI discussions, and technical project inquiries. Reach out directly via LinkedIn, GitHub, or email.
+                    <span class="text-xs uppercase tracking-widest text-pink-hot font-code font-bold">Direct Channels</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-forest-900">Let's Connect &amp; Collaborate</h2>
+                    <p class="text-forest-700/80 text-sm leading-relaxed">
+                        Open to software engineering collaborations, academic AI research, and development opportunities. Reach out directly through any verified platform below.
                     </p>
 
                     <div class="space-y-4 pt-2">
-                        <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/wahab-qadeer/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl arch-card hover:border-palette-emerald group transition-all">
-                            <div class="w-12 h-12 rounded-xl bg-[#0A66C2]/10 flex items-center justify-center text-[#0A66C2] text-xl group-hover:bg-[#0A66C2] group-hover:text-white transition-all">
-                                <i class="fa-brands fa-linkedin-in"></i>
+                        
+                        <!-- LinkedIn Action Card -->
+                        <a href="https://www.linkedin.com/in/wahab-qadeer/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl card-cream hover:border-forest-800 group transition-all">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-[#0A66C2]/10 text-[#0A66C2] flex items-center justify-center text-xl group-hover:bg-[#0A66C2] group-hover:text-white transition-all">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] uppercase font-code tracking-wider text-forest-700/70 block">PROFESSIONAL NETWORK</span>
+                                    <span class="text-sm font-bold text-forest-900 group-hover:text-pink-hot transition-colors">Wahab Qadeer</span>
+                                </div>
                             </div>
-                            <div>
-                                <span class="text-[10px] uppercase font-code tracking-wider text-palette-muted block">LinkedIn</span>
-                                <span class="text-sm font-bold text-palette-forest group-hover:text-palette-emerald transition-colors">linkedin.com/in/wahab-qadeer</span>
-                            </div>
-                        </a>
-
-                        <!-- GitHub -->
-                        <a href="https://github.com/wahab-qadeer" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl arch-card hover:border-palette-forest group transition-all">
-                            <div class="w-12 h-12 rounded-xl bg-palette-forest/10 flex items-center justify-center text-palette-forest text-xl group-hover:bg-palette-forest group-hover:text-white transition-all">
-                                <i class="fa-brands fa-github"></i>
-                            </div>
-                            <div>
-                                <span class="text-[10px] uppercase font-code tracking-wider text-palette-muted block">GitHub Profile</span>
-                                <span class="text-sm font-bold text-palette-forest group-hover:text-palette-emerald transition-colors">github.com/wahab-qadeer</span>
+                            <div class="px-3.5 py-1.5 rounded-lg bg-butter-100 text-forest-800 text-xs font-semibold group-hover:bg-forest-800 group-hover:text-butter-100 transition-all flex items-center gap-1.5">
+                                <span>Connect</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </div>
                         </a>
 
-                        <!-- Email -->
-                        <a href="mailto:realwahabqadeer@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl arch-card hover:border-palette-emerald group transition-all">
-                            <div class="w-12 h-12 rounded-xl bg-palette-emerald/10 flex items-center justify-center text-palette-emerald text-xl group-hover:bg-palette-emerald group-hover:text-white transition-all">
-                                <i class="fa-solid fa-envelope"></i>
+                        <!-- GitHub Action Card -->
+                        <a href="https://github.com/wahab-qadeer" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl card-cream hover:border-forest-800 group transition-all">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-forest-800/10 text-forest-800 flex items-center justify-center text-xl group-hover:bg-forest-800 group-hover:text-white transition-all">
+                                    <i class="fa-brands fa-github"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] uppercase font-code tracking-wider text-forest-700/70 block">CODE REPOSITORY</span>
+                                    <span class="text-sm font-bold text-forest-900 group-hover:text-pink-hot transition-colors">@wahab-qadeer</span>
+                                </div>
                             </div>
-                            <div>
-                                <span class="text-[10px] uppercase font-code tracking-wider text-palette-muted block">Direct Email</span>
-                                <span class="text-sm font-bold text-palette-forest group-hover:text-palette-emerald transition-colors">realwahabqadeer@gmail.com</span>
+                            <div class="px-3.5 py-1.5 rounded-lg bg-butter-100 text-forest-800 text-xs font-semibold group-hover:bg-forest-800 group-hover:text-butter-100 transition-all flex items-center gap-1.5">
+                                <span>View Code</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </div>
                         </a>
+
+                        <!-- Email Action Card -->
+                        <a href="mailto:realwahabqadeer@gmail.com" class="flex items-center justify-between p-4 rounded-2xl card-cream hover:border-pink-hot group transition-all">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-pink-soft text-pink-hot flex items-center justify-center text-xl group-hover:bg-pink-hot group-hover:text-white transition-all">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] uppercase font-code tracking-wider text-forest-700/70 block">DIRECT INQUIRIES</span>
+                                    <span class="text-sm font-bold text-forest-900 group-hover:text-pink-hot transition-colors">realwahabqadeer@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="px-3.5 py-1.5 rounded-lg bg-pink-soft text-pink-hot text-xs font-semibold group-hover:bg-pink-hot group-hover:text-white transition-all flex items-center gap-1.5">
+                                <span>Email Me</span>
+                                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                            </div>
+                        </a>
+
                     </div>
                 </div>
 
-                <!-- Contact Form -->
+                <!-- Contact Message Form -->
                 <div class="lg:col-span-7 reveal-up">
-                    <form id="contact-form" class="arch-card p-8 sm:p-10 space-y-5 bg-white">
-                        <h3 class="text-xl font-bold text-palette-forest mb-1">Send a Message</h3>
-                        <p class="text-xs text-palette-muted mb-4">Have an inquiry or collaboration idea? Leave a message below.</p>
+                    <form id="contact-form" class="card-cream p-8 sm:p-10 space-y-5 bg-white">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-bold text-forest-900">Send a Message</h3>
+                            <span class="pink-sticker text-[10px] font-code px-2 py-0.5 rounded-full font-bold">Fast Reply</span>
+                        </div>
+                        <p class="text-xs text-forest-700/80 -mt-2">Have a project inquiry, collaboration proposal, or academic question?</p>
                         
                         <div>
-                            <label class="block text-xs font-semibold text-palette-forest mb-1.5">Your Name</label>
-                            <input type="text" required id="form-name" placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-palette-cream/40 border border-palette-border text-palette-forest placeholder-palette-muted text-sm focus:outline-none focus:border-palette-emerald transition-colors">
+                            <label class="block text-xs font-semibold text-forest-900 mb-1">Your Name</label>
+                            <input type="text" required id="form-name" placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-butter-100/60 border border-butter-border text-forest-900 placeholder-forest-700/50 text-sm focus:outline-none focus:border-pink-hot transition-colors">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-palette-forest mb-1.5">Your Email</label>
-                            <input type="email" required id="form-email" placeholder="name@domain.com" class="w-full px-4 py-3 rounded-xl bg-palette-cream/40 border border-palette-border text-palette-forest placeholder-palette-muted text-sm focus:outline-none focus:border-palette-emerald transition-colors">
+                            <label class="block text-xs font-semibold text-forest-900 mb-1">Your Email</label>
+                            <input type="email" required id="form-email" placeholder="name@domain.com" class="w-full px-4 py-3 rounded-xl bg-butter-100/60 border border-butter-border text-forest-900 placeholder-forest-700/50 text-sm focus:outline-none focus:border-pink-hot transition-colors">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-palette-forest mb-1.5">Subject</label>
-                            <input type="text" required id="form-subject" placeholder="Project Inquiry / Opportunity" class="w-full px-4 py-3 rounded-xl bg-palette-cream/40 border border-palette-border text-palette-forest placeholder-palette-muted text-sm focus:outline-none focus:border-palette-emerald transition-colors">
+                            <label class="block text-xs font-semibold text-forest-900 mb-1">Subject</label>
+                            <input type="text" required id="form-subject" placeholder="Project Inquiry / Opportunity" class="w-full px-4 py-3 rounded-xl bg-butter-100/60 border border-butter-border text-forest-900 placeholder-forest-700/50 text-sm focus:outline-none focus:border-pink-hot transition-colors">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-palette-forest mb-1.5">Message</label>
-                            <textarea rows="4" required id="form-message" placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-palette-cream/40 border border-palette-border text-palette-forest placeholder-palette-muted text-sm focus:outline-none focus:border-palette-emerald transition-colors resize-none"></textarea>
+                            <label class="block text-xs font-semibold text-forest-900 mb-1">Message</label>
+                            <textarea rows="4" required id="form-message" placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-butter-100/60 border border-butter-border text-forest-900 placeholder-forest-700/50 text-sm focus:outline-none focus:border-pink-hot transition-colors resize-none"></textarea>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-palette-forest text-palette-ivory font-bold text-sm hover:bg-palette-emerald transition-all shadow-md flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane text-xs"></i> Send Message
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-forest-800 text-butter-100 font-bold text-sm hover:bg-forest-900 transition-all shadow-md flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i class="fa-solid fa-paper-plane text-xs text-pink-hot"></i>
                         </button>
                     </form>
                 </div>
@@ -833,26 +888,26 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-palette-border py-8 px-6 md:px-12 bg-palette-cream/30 text-xs text-palette-muted">
+    <footer class="border-t border-butter-border py-8 px-6 md:px-12 bg-butter-100 text-xs text-forest-700">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
             <p>© <span id="current-year"></span> Wahab Qadeer. BS Artificial Intelligence @ BIIT.</p>
             <div class="flex items-center gap-5">
-                <a href="https://github.com/wahab-qadeer" target="_blank" rel="noopener noreferrer" class="hover:text-palette-emerald transition-colors" title="GitHub"><i class="fa-brands fa-github text-base"></i></a>
-                <a href="https://www.linkedin.com/in/wahab-qadeer/" target="_blank" rel="noopener noreferrer" class="hover:text-palette-emerald transition-colors" title="LinkedIn"><i class="fa-brands fa-linkedin text-base"></i></a>
-                <a href="mailto:realwahabqadeer@gmail.com" class="hover:text-palette-emerald transition-colors" title="Email"><i class="fa-solid fa-envelope text-base"></i></a>
+                <a href="https://github.com/wahab-qadeer" target="_blank" rel="noopener noreferrer" class="hover:text-pink-hot transition-colors" title="GitHub"><i class="fa-brands fa-github text-base"></i></a>
+                <a href="https://www.linkedin.com/in/wahab-qadeer/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-hot transition-colors" title="LinkedIn"><i class="fa-brands fa-linkedin text-base"></i></a>
+                <a href="mailto:realwahabqadeer@gmail.com" class="hover:text-pink-hot transition-colors" title="Email"><i class="fa-solid fa-envelope text-base"></i></a>
             </div>
         </div>
     </footer>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-palette-forest text-palette-ivory px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 text-sm border border-palette-border">
-        <div class="w-7 h-7 rounded-full bg-palette-brightEmerald flex items-center justify-center text-palette-forest text-xs font-bold">
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-forest-900 text-butter-100 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 text-sm border border-forest-border">
+        <div class="w-7 h-7 rounded-full bg-pink-hot flex items-center justify-center text-white text-xs font-bold">
             <i class="fa-solid fa-check"></i>
         </div>
         <span id="toast-message">Message received successfully!</span>
     </div>
 
-    <!-- Scripts: Typing Effect, Subtle Ambient Canvas, Filter, and Chart.js Setup -->
+    <!-- Scripts: Typing, Filter, Toast, and Unique Chart.js Setup -->
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
@@ -871,7 +926,7 @@
             "Java & C++ OOP Developer",
             "React.js & JavaScript Engineer",
             "Python & Machine Learning Specialist",
-            "Full Stack & Algorithm Builder"
+            "Systems & Full Stack Architect"
         ];
         let pIdx = 0, cIdx = 0, isDeleting = false;
         const typingEl = document.getElementById('typing-text');
@@ -886,7 +941,7 @@
                 cIdx++;
             }
 
-            let speed = isDeleting ? 30 : 70;
+            let speed = isDeleting ? 30 : 65;
             if (!isDeleting && cIdx === current.length) {
                 speed = 2200;
                 isDeleting = true;
@@ -900,8 +955,8 @@
         typeLoop();
 
         // Mobile Nav Toggle
-        const menuBtn = document.getElementById('mobile-menu-toggle');
-        const mobileNav = document.getElementById('mobile-nav');
+        const menuBtn = document.getElementById('mobile-toggle');
+        const mobileNav = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', () => {
             mobileNav.classList.toggle('hidden');
         });
@@ -913,11 +968,11 @@
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => {
-                    b.classList.remove('bg-palette-forest', 'text-palette-ivory');
-                    b.classList.add('arch-card', 'text-palette-forest');
+                    b.classList.remove('bg-forest-800', 'text-butter-100');
+                    b.classList.add('card-cream', 'text-forest-800');
                 });
-                btn.classList.add('bg-palette-forest', 'text-palette-ivory');
-                btn.classList.remove('arch-card');
+                btn.classList.add('bg-forest-800', 'text-butter-100');
+                btn.classList.remove('card-cream');
 
                 const filter = btn.getAttribute('data-filter');
 
@@ -933,7 +988,7 @@
             });
         });
 
-        // Contact Form
+        // Contact Form Submission & Toast
         const contactForm = document.getElementById('contact-form');
         const toast = document.getElementById('toast');
         const toastMessage = document.getElementById('toast-message');
@@ -952,118 +1007,124 @@
             }, 4000);
         });
 
-        // Subtle Ambient Canvas (Floating soft particles)
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        for (let i = 0; i < 35; i++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                radius: Math.random() * 2 + 1,
-                vx: (Math.random() - 0.5) * 0.3,
-                vy: (Math.random() - 0.5) * 0.3
-            });
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'rgba(21, 72, 56, 0.15)';
-            particles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.x < 0) p.x = canvas.width;
-                if (p.x > canvas.width) p.x = 0;
-                if (p.y < 0) p.y = canvas.height;
-                if (p.y > canvas.height) p.y = 0;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fill();
-            });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // Chart.js Graphs Setup (Unique, Realistic Developer Telemetry)
+        // Eye-Catching Chart.js Visualizations
         window.addEventListener('DOMContentLoaded', () => {
-            // Chart 1: Codebase Distribution Doughnut
-            const ctxComp = document.getElementById('compositionChart').getContext('2d');
-            new Chart(ctxComp, {
-                type: 'doughnut',
+            
+            // Unique Chart 1: Smooth Spline Wave (Engineering Velocity & GitHub Commit Activity)
+            const ctxVelocity = document.getElementById('velocityChart').getContext('2d');
+            
+            const gradientWave = ctxVelocity.createLinearGradient(0, 0, 0, 280);
+            gradientWave.addColorStop(0, 'rgba(255, 62, 165, 0.4)');
+            gradientWave.addColorStop(0.5, 'rgba(19, 56, 46, 0.25)');
+            gradientWave.addColorStop(1, 'rgba(250, 245, 232, 0.05)');
+
+            new Chart(ctxVelocity, {
+                type: 'line',
                 data: {
-                    labels: ['React & JavaScript', 'Java (OOP & JDBC)', 'C++ (DSA & Logic)', 'Python (AI & Scripts)', 'SQL & Relational DB'],
-                    datasets: [{
-                        data: [34, 26, 16, 14, 10],
-                        backgroundColor: [
-                            '#154838', // Deep Emerald
-                            '#112D25', // Forest Green
-                            '#D97706', // Warm Amber
-                            '#10B981', // Bright Emerald
-                            '#C7BAA0'  // Sand Beige
-                        ],
-                        borderWidth: 3,
-                        borderColor: '#FFFFFF',
-                        hoverOffset: 6
-                    }]
+                    labels: ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4', 'Sprint 5', 'Sprint 6', 'Sprint 7'],
+                    datasets: [
+                        {
+                            label: 'Production Code Velocity (LOC/week)',
+                            data: [820, 1150, 980, 1640, 1420, 1890, 2150],
+                            borderColor: '#FF3EA5',
+                            borderWidth: 3,
+                            fill: true,
+                            backgroundColor: gradientWave,
+                            tension: 0.42,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#FF3EA5',
+                            pointBorderColor: '#FFFFFF',
+                            pointHoverRadius: 7
+                        },
+                        {
+                            label: 'Verified Milestone Commits',
+                            data: [420, 610, 580, 890, 780, 1120, 1340],
+                            borderColor: '#13382E',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.38,
+                            pointRadius: 3,
+                            pointBackgroundColor: '#13382E'
+                        }
+                    ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
                         legend: {
-                            position: 'bottom',
+                            display: true,
+                            position: 'top',
                             labels: {
-                                boxWidth: 12,
-                                padding: 12,
-                                font: { family: 'Plus Jakarta Sans', size: 11, weight: '500' },
-                                color: '#112D25'
+                                font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+                                color: '#13382E',
+                                boxWidth: 12
                             }
                         },
                         tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return ` ${context.label}: ${context.raw}% codebase volume`;
-                                }
-                            }
+                            backgroundColor: '#0E241E',
+                            titleFont: { family: 'Fraunces', size: 13 },
+                            bodyFont: { family: 'Plus Jakarta Sans', size: 12 },
+                            padding: 10,
+                            borderColor: '#FF3EA5',
+                            borderWidth: 1
                         }
                     },
-                    cutout: '62%'
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(226, 210, 181, 0.5)' },
+                            ticks: {
+                                font: { family: 'Fira Code', size: 10 },
+                                color: '#13382E'
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+                                color: '#13382E'
+                            }
+                        }
+                    }
                 }
             });
 
-            // Chart 2: Competency Radar
-            const ctxRadar = document.getElementById('radarTelemetryChart').getContext('2d');
+            // Unique Chart 2: Systems Architecture Dial / Radar Wave
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
             new Chart(ctxRadar, {
                 type: 'radar',
                 data: {
                     labels: [
-                        'Java OOP Architecture',
-                        'React & Frontend State',
-                        'C++ & Algorithms',
-                        'Python & AI Logic',
-                        'SQL & Database Design',
-                        'Git & Code Review'
+                        'Java OOP',
+                        'React Frontend',
+                        'Python & AI',
+                        'C++ Logic',
+                        'Relational SQL',
+                        'Git CI/CD'
                     ],
-                    datasets: [{
-                        label: 'Evaluated Competency',
-                        data: [92, 89, 88, 86, 89, 90],
-                        backgroundColor: 'rgba(21, 72, 56, 0.16)',
-                        borderColor: '#154838',
-                        borderWidth: 2,
-                        pointBackgroundColor: '#D97706',
-                        pointBorderColor: '#FFFFFF',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    }]
+                    datasets: [
+                        {
+                            label: 'Proficiency Rating',
+                            data: [92, 89, 88, 88, 90, 90],
+                            backgroundColor: 'rgba(255, 62, 165, 0.22)',
+                            borderColor: '#FF3EA5',
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#13382E',
+                            pointBorderColor: '#FFFFFF',
+                            pointBorderWidth: 2,
+                            pointRadius: 4.5
+                        },
+                        {
+                            label: 'Core Benchmark',
+                            data: [75, 75, 75, 75, 75, 75],
+                            borderColor: 'rgba(19, 56, 46, 0.35)',
+                            borderWidth: 1.5,
+                            borderDash: [4, 4],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
                 },
                 options: {
                     responsive: true,
@@ -1073,21 +1134,22 @@
                     },
                     scales: {
                         r: {
-                            angleLines: { color: 'rgba(216, 206, 185, 0.6)' },
-                            grid: { color: 'rgba(216, 206, 185, 0.5)' },
+                            angleLines: { color: 'rgba(226, 210, 181, 0.8)' },
+                            grid: { color: 'rgba(226, 210, 181, 0.6)' },
                             pointLabels: {
-                                color: '#112D25',
-                                font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
+                                color: '#13382E',
+                                font: { family: 'Plus Jakarta Sans', size: 11, weight: '700' }
                             },
                             ticks: {
                                 display: false,
-                                min: 50,
+                                min: 40,
                                 max: 100
                             }
                         }
                     }
                 }
             });
+
         });
     </script>
 </body>
