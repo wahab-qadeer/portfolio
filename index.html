@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio | Software Engineer</title>
+
+    <!-- Premium Fonts: Inter & Space Grotesk & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        code: ['"Fira Code"', 'monospace'],
+                    },
+                    colors: {
+                        system: {
+                            950: '#020806',
+                            900: '#03120f',
+                            800: '#06241e',
+                            700: '#09362d',
+                            600: '#0d4f42'
+                        },
+                        neon: {
+                            emerald: '#10b981',
+                            teal: '#14b8a6',
+                            lime: '#a3e635',
+                            cyan: '#06b6d4'
+                        }
+                    },
+                    animation: {
+                        'float-smooth': 'floatSmooth 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite alternate',
+                        'spin-slow': 'spin 14s linear infinite',
+                    },
+                    keyframes: {
+                        floatSmooth: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-12px) scale(1.01)' },
+                        },
+                        pulseGlow: {
+                            '0%': { opacity: '0.35', transform: 'scale(1)' },
+                            '100%': { opacity: '0.75', transform: 'scale(1.08)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Reset & Smooth Typography */
+        body {
+            background-color: #020806;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Ambient Background Canvas */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-card {
+            background: rgba(6, 36, 30, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(20, 184, 166, 0.18);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(9, 54, 45, 0.65);
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 12px 40px rgba(16, 185, 129, 0.2);
+            transform: translateY(-4px);
+        }
+
+        /* Image Container */
+        .image-showcase {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            border-radius: 1.5rem;
+            padding: 8px;
+            background: linear-gradient(145deg, rgba(20, 184, 166, 0.35), rgba(3, 18, 15, 0.9));
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 20px rgba(16, 185, 129, 0.25);
+            z-index: 10;
+        }
+
+        .image-showcase img {
+            width: 100%;
+            height: auto;
+            border-radius: 1.1rem;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            filter: contrast(1.02) brightness(0.98);
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .image-showcase:hover img {
+            transform: scale(1.025);
+            filter: contrast(1.06) brightness(1.02);
+        }
+
+        /* Background Glows */
+        .image-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 125%;
+            height: 125%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(45px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-gradient-lime {
+            background: linear-gradient(135deg, #10b981 0%, #a3e635 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Clean Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Effect Caret */
+        .type-caret::after {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: #10b981;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Chart Containers */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(2, 8, 6, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        
+        .modal-box {
+            background: #03120f;
+            border: 1px solid rgba(20, 184, 166, 0.35);
+            border-radius: 1.5rem;
+            width: 90%; max-width: 820px; max-height: 85vh;
+            overflow-y: auto;
+            transform: translateY(30px) scale(0.97);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.7), 0 0 30px rgba(16, 185, 129, 0.15);
+            padding: 2.5rem;
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #020806; }
+        ::-webkit-scrollbar-thumb { background: #09362d; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="selection:bg-neon-emerald/30 selection:text-neon-lime">
+
+    <!-- Ambient Canvas Mesh & Particles -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 backdrop-blur-md bg-system-950/75 border-b border-system-700/50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-emerald to-neon-teal flex items-center justify-center text-system-950 font-bold text-xl shadow-lg shadow-neon-emerald/20 group-hover:rotate-6 transition-transform">
+                    &lt;/&gt;
+                </div>
+                <span class="font-heading font-bold text-xl tracking-tight text-white group-hover:text-neon-emerald transition-colors">
+                    Dev<span class="text-neon-teal">Portfolio</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-gray-300 hover:text-neon-emerald transition-colors">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-neon-emerald transition-colors">Skills & Analytics</a>
+                <a href="#projects" class="text-gray-300 hover:text-neon-emerald transition-colors">Projects</a>
+                <a href="#experience" class="text-gray-300 hover:text-neon-emerald transition-colors">Experience</a>
+                <a href="#contact" class="px-5 py-2 rounded-full border border-neon-teal/40 bg-neon-teal/10 text-neon-teal hover:bg-neon-teal hover:text-system-950 transition-all shadow-sm hover:shadow-neon-teal/30">
+                    Get in Touch
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-neon-emerald text-xl focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t border-system-800/80 mt-3 flex flex-col gap-3">
+            <a href="#about" class="text-gray-300 hover:text-neon-emerald px-2 py-1">About</a>
+            <a href="#skills" class="text-gray-300 hover:text-neon-emerald px-2 py-1">Skills & Analytics</a>
+            <a href="#projects" class="text-gray-300 hover:text-neon-emerald px-2 py-1">Projects</a>
+            <a href="#experience" class="text-gray-300 hover:text-neon-emerald px-2 py-1">Experience</a>
+            <a href="#contact" class="text-neon-teal font-semibold px-2 py-1">Get in Touch</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen pt-32 pb-20 flex items-center justify-center px-6 md:px-12 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- Left Side: Profile Image Showcase -->
+            <div class="lg:col-span-5 flex justify-center order-2 lg:order-1 reveal-up">
+                <div class="relative w-full max-w-sm">
+                    <div class="image-glow animate-pulse-glow"></div>
+                    <div class="image-showcase animate-float-smooth">
+                        <img src="https://images.unsplash.com/photo-1534972195531-a756b1126f24?auto=format&fit=crop&w=800&q=80" alt="Software Developer Profile" class="w-full h-auto">
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-4 -right-4 glass-card px-4 py-2 rounded-xl flex items-center gap-2 border border-neon-emerald/30 shadow-xl">
+                            <span class="w-3 h-3 rounded-full bg-neon-emerald animate-ping"></span>
+                            <span class="text-xs font-semibold text-white">Open to Opportunities</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Content & Headline -->
+            <div class="lg:col-span-7 space-y-6 order-1 lg:order-2 reveal-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-system-800/60 border border-neon-teal/30 text-neon-teal text-xs tracking-wide uppercase font-code">
+                    <i class="fa-solid fa-terminal text-neon-lime"></i> Full Stack & Frontend Engineer
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                    Engineering Modern Web Apps With <span class="text-gradient">React, JavaScript</span> &amp; <span class="text-gradient-lime">Python</span>.
+                </h1>
+
+                <div class="text-lg md:text-xl text-gray-300 font-normal">
+                    <span>Specializing in </span>
+                    <span id="typed-text" class="text-neon-emerald font-semibold type-caret"></span>
+                </div>
+
+                <p class="text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed">
+                    Passionate software developer architecting responsive, scalable, and human-centric applications. Building real-world production platforms with clean code architectures, reactive frontends, and robust backend logic.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-4 pt-3">
+                    <a href="#projects" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-neon-emerald to-neon-teal text-system-950 font-bold hover:shadow-lg hover:shadow-neon-emerald/30 transition-all flex items-center gap-2 transform hover:-translate-y-0.5">
+                        <span>Explore Projects</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    
+                    <a href="#contact" class="px-7 py-3.5 rounded-xl glass-card text-white hover:text-neon-emerald border border-system-600 hover:border-neon-teal/50 font-medium transition-all flex items-center gap-2">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+
+                <!-- Quick Tech Pill Bar -->
+                <div class="pt-6 border-t border-system-800/80 flex flex-wrap items-center gap-6 text-gray-400 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-react text-neon-cyan text-lg"></i>
+                        <span>React.js</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-js text-yellow-400 text-lg"></i>
+                        <span>JavaScript (ES6+)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-python text-neon-emerald text-lg"></i>
+                        <span>Python</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-git-alt text-orange-400 text-lg"></i>
+                        <span>Git &amp; GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 md:px-12 relative border-t border-system-800/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+                <span class="text-xs uppercase tracking-widest text-neon-teal font-code font-semibold">About The Developer</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Driven by Logic, Focused on Impact</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-neon-emerald to-neon-lime mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl reveal-up">
+                    <div class="w-12 h-12 rounded-xl bg-neon-emerald/10 border border-neon-emerald/30 flex items-center justify-center text-neon-emerald text-xl mb-6">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Modern Frontend</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Crafting reactive and high-speed SPAs with React JS, modular JavaScript (ESNext), Tailwind CSS, and optimized component hierarchies that ensure fluid UX.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl reveal-up" style="transition-delay: 150ms;">
+                    <div class="w-12 h-12 rounded-xl bg-neon-teal/10 border border-neon-teal/30 flex items-center justify-center text-neon-teal text-xl mb-6">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Python &amp; Architecture</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Writing clean, maintainable Python code for data processing, API endpoints, workflow scripts, and modular backend foundations with solid algorithmic design.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl reveal-up" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-xl bg-neon-lime/10 border border-neon-lime/30 flex items-center justify-center text-neon-lime text-xl mb-6">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Performance &amp; Scale</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Ensuring zero-layout-shift interfaces, state synchronization, clean Git collaboration, and deployment workflows for fast loading applications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Animated Graphs Section -->
+    <section id="skills" class="py-20 px-6 md:px-12 bg-system-950/60 relative border-t border-system-800/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+                <span class="text-xs uppercase tracking-widest text-neon-teal font-code font-semibold">Technical Mastery</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Skill Spectrum &amp; Proficiency Graphs</h2>
+                <p class="text-gray-400 text-sm mt-3">Interactive telemetry analyzing core programming proficiencies and engineering tools.</p>
+                <div class="w-16 h-1 bg-gradient-to-r from-neon-emerald to-neon-lime mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Graphs Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Chart 1: Core Skill Radar / Polar Area -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl reveal-up">
+                    <div class="flex items-center justify-between mb-4 border-b border-system-700/50 pb-3">
+                        <div>
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie text-neon-emerald"></i> Competency Radar
+                            </h3>
+                            <p class="text-xs text-gray-400">Relative mastery across modern stacks</p>
+                        </div>
+                        <span class="text-xs font-code text-neon-teal px-2 py-1 rounded bg-system-800 border border-system-700">Real-Time</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Proficiency Distribution Bar Chart -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl reveal-up">
+                    <div class="flex items-center justify-between mb-4 border-b border-system-700/50 pb-3">
+                        <div>
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-column text-neon-lime"></i> Proficiency Metrics (%)
+                            </h3>
+                            <p class="text-xs text-gray-400">Direct technical capability rating</p>
+                        </div>
+                        <span class="text-xs font-code text-neon-lime px-2 py-1 rounded bg-system-800 border border-system-700">Evaluated</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Tags Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 reveal-up">
+                <div class="glass-card p-4 rounded-xl text-center group hover:border-neon-emerald/60">
+                    <i class="fa-brands fa-js text-3xl text-yellow-400 group-hover:scale-110 transition-transform mb-2"></i>
+                    <h4 class="font-semibold text-white text-sm">JavaScript</h4>
+                    <span class="text-xs text-neon-emerald font-code">ES6+ / Async</span>
+                </div>
+                <div class="glass-card p-4 rounded-xl text-center group hover:border-neon-cyan/60">
+                    <i class="fa-brands fa-react text-3xl text-neon-cyan group-hover:scale-110 transition-transform mb-2"></i>
+                    <h4 class="font-semibold text-white text-sm">React JS</h4>
+                    <span class="text-xs text-neon-cyan font-code">Hooks / State</span>
+                </div>
+                <div class="glass-card p-4 rounded-xl text-center group hover:border-neon-emerald/60">
+                    <i class="fa-brands fa-python text-3xl text-neon-emerald group-hover:scale-110 transition-transform mb-2"></i>
+                    <h4 class="font-semibold text-white text-sm">Python</h4>
+                    <span class="text-xs text-neon-emerald font-code">Core / APIs</span>
+                </div>
+                <div class="glass-card p-4 rounded-xl text-center group hover:border-neon-teal/60">
+                    <i class="fa-brands fa-css3-alt text-3xl text-neon-teal group-hover:scale-110 transition-transform mb-2"></i>
+                    <h4 class="font-semibold text-white text-sm">Tailwind CSS</h4>
+                    <span class="text-xs text-neon-teal font-code">UI / Responsive</span>
+                </div>
+                <div class="glass-card p-4 rounded-xl text-center group hover:border-orange-400/60">
+                    <i class="fa-brands fa-git-alt text-3xl text-orange-400 group-hover:scale-110 transition-transform mb-2"></i>
+                    <h4 class="font-semibold text-white text-sm">Git &amp; GitHub</h4>
+                    <span class="text-xs text-orange-400 font-code">VCS / Collab</span>
+                </div>
+                <div class="glass-card p-4 rounded-xl text-center group hover:border-neon-lime/60">
+                    <i class="fa-solid fa-server text-3xl text-neon-lime group-hover:scale-110 transition-transform mb-2"></i>
+                    <h4 class="font-semibold text-white text-sm">RESTful APIs</h4>
+                    <span class="text-xs text-neon-lime font-code">Integration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-20 px-6 md:px-12 relative border-t border-system-800/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+                <span class="text-xs uppercase tracking-widest text-neon-lime font-code font-semibold">Production Work</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Featured Applications</h2>
+                <p class="text-gray-400 text-sm mt-3">Active live deployments and verified repositories solving real user workflows.</p>
+                <div class="w-16 h-1 bg-gradient-to-r from-neon-emerald to-neon-lime mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Two Main Featured Projects -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                
+                <!-- Project 1: Campus Connect -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-neon-teal/20 hover:border-neon-emerald/60 flex flex-col justify-between reveal-up group">
+                    <div class="relative overflow-hidden bg-system-900 border-b border-system-800/60">
+                        <!-- Project Graphic Banner -->
+                        <div class="h-60 bg-gradient-to-tr from-system-900 via-system-800 to-system-700/80 p-8 flex flex-col justify-between relative">
+                            <div class="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+                            
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-neon-emerald/20 text-neon-emerald border border-neon-emerald/40 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-neon-emerald animate-ping"></span> Live &amp; Active
+                                </span>
+                                <div class="text-xs font-code text-gray-400">Social &amp; Academic Platform</div>
+                            </div>
+
+                            <div class="z-10">
+                                <div class="w-14 h-14 rounded-2xl bg-system-950/80 border border-neon-teal/40 flex items-center justify-center text-2xl text-neon-emerald mb-3 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white tracking-tight">Campus Connect</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+                        <div>
+                            <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+                                An integrated campus communication and academic networking hub designed to bridge students, faculty, study forums, events, and educational peer collaboration in an intuitive real-time ecosystem.
+                            </p>
+
+                            <!-- Tech Stack Pills -->
+                            <div class="flex flex-wrap gap-2 mt-5">
+                                <span class="px-3 py-1 rounded-md text-
