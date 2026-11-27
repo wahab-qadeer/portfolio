@@ -308,7 +308,7 @@
                 <div class="lg:col-span-5 flex justify-center order-1 lg:order-2 reveal-up">
                     <div class="profile-rect-card">
                         <img 
-                            src="WhatsApp Image 2026-08-13 at 1.09.24 PM_2.jpeg" 
+                            src="WhatsApp Image 2026-08-13 at 1.09.24 PM.jpeg" 
                             alt="Wahab Qadeer Profile" 
                             onerror="this.src='WhatsApp Image 2026-08-13 at 1.09.24 PM.jpeg"
                         >
