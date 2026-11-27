@@ -96,13 +96,13 @@
             transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
-        .profile-rect-card:hover {
+        .-rect-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 30px 60px -15px rgba(19, 56, 46, 0.22);
             border-color: #13382E;
         }
 
-        .profile-rect-card img {
+        .-rect-card img {
             width: 100%;
             height: 430px;
             object-fit: cover;
@@ -310,7 +310,7 @@
                         <img 
                             src="WhatsApp Image 2026-08-13 at 1.09.24 PM_2.jpeg" 
                             alt="Wahab Qadeer Profile" 
-                            onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80'"
+                            onerror="this.src='WhatsApp Image 2026-08-13 at 1.09.24 PM.jpeg"
                         >
                         <div class="absolute -top-3 -right-3 pink-sticker px-4 py-2 rounded-xl text-xs font-bold font-serif shadow-lg">
                             Wahab Qadeer
